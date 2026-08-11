@@ -213,10 +213,3 @@ slightly.)*
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
-
-## Acknowledgments
-
-- Dataset: National Institute of Diabetes and Digestive and Kidney Diseases,
-  hosted via [jbrownlee/Datasets](https://github.com/jbrownlee/Datasets)
-- Built as an improved take on the common "Pima Indians Diabetes prediction"
-  portfolio project pattern
