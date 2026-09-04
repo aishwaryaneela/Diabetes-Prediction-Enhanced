@@ -90,6 +90,8 @@ diabetes-prediction/
 
 ## Dataset
 
+You can download dataset from given link: 
+
 [Pima Indians Diabetes Dataset](https://raw.githubusercontent.com/jbrownlee/Datasets/master/pima-indians-diabetes.data.csv),
 originally from the National Institute of Diabetes and Digestive and Kidney
 Diseases. 768 female patients of Pima Indian heritage, age 21+, with 8
