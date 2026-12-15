@@ -190,12 +190,32 @@ with tab1:
             direction = "increased" if shap_vals[i] > 0 else "decreased"
             bullets.append(f"- **{FEATURE_INFO[feat]['label']}** ({input_dict[feat]}) {direction} the predicted risk")
         st.markdown("\n".join(bullets))
+        
         st.info(
             f"This patient's calibrated predicted probability of diabetes is "
             f"**{proba*100:.1f}%**, classified as **{bucket} risk**. "
             f"Remember: this reflects statistical patterns learned from a "
             f"768-patient dataset, not a clinical diagnosis."
         )
+
+        # Download individual prediction report
+        report = {
+            **input_dict,
+            "Predicted_Risk_Percentage": round(proba * 100, 2),
+            "Risk_Category": bucket,
+        }
+
+        report_df = pd.DataFrame([report])
+
+        st.download_button(
+            label="Download Prediction Report",
+            data=report_df.to_csv(index=False),
+            file_name="diabetes_prediction_report.csv",
+            mime="text/csv",
+            key="single_prediction_download",
+        )
+
+
 
 # ---------------------------------------------------------------- TAB 2
 with tab2:
